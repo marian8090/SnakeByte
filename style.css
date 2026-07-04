@@ -1,0 +1,49 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: "Courier New", monospace;
+}
+
+#crt {
+  position: relative;
+  border: 2px solid #145214;
+  border-radius: 6px;
+  box-shadow: 0 0 24px 4px rgba(51, 255, 51, 0.25) inset,
+              0 0 40px 6px rgba(51, 255, 51, 0.15);
+  background: #000;
+}
+
+#crt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.25) 0px,
+    rgba(0, 0, 0, 0.25) 1px,
+    transparent 2px,
+    transparent 3px
+  );
+  mix-blend-mode: multiply;
+}
+
+canvas#screen {
+  display: block;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 2px #33ff33);
+}
+
+#hint {
+  margin-top: 14px;
+  color: #33ff33;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 4px #33ff33;
+  opacity: 0.85;
+}
